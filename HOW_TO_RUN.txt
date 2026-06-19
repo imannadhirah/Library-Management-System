@@ -1,0 +1,63 @@
+========================================
+ HOW TO RUN — Library Management System
+ Selenium Test Suite
+========================================
+
+PREREQUISITES
+-------------
+- .NET 8 SDK        https://dotnet.microsoft.com/download
+- SQL Server        LocalDB is sufficient (included with Visual Studio)
+                    or use SQL Server Express
+- Google Chrome     Latest version
+- Python 3.x        https://www.python.org/downloads/
+- Python packages:  pip install selenium pytest
+
+Note: ChromeDriver is managed automatically by Selenium 4 (no manual download needed).
+
+
+STEP 1 — RUN THE WEBSITE
+--------------------------
+Open a terminal in the LibraryManagementSystem/ folder (the one with the .csproj file):
+
+    cd LibraryManagementSystem
+    dotnet run
+
+Wait until you see:
+
+    Now listening on: http://localhost:5270
+
+Leave this terminal open. The website must be running during the tests.
+
+On first run, the database is created and seeded automatically (admin account, roles, etc.).
+
+Admin credentials:
+    Email   : adminuser@gmail.com
+    Password: Admin@123
+
+
+STEP 2 — RUN THE SELENIUM TESTS
+---------------------------------
+Open a SECOND terminal in the root folder (where selenium_tests.py is):
+
+    py -m pytest selenium_tests.py -v --tb=short -s
+
+- conftest.py runs first and seeds the test book needed for F004 tests.
+- Screenshots are saved to the screenshots/ folder automatically.
+- Expected result: 21 passed
+
+To run a specific test class only:
+
+    py -m pytest selenium_tests.py::TestLogin -v --tb=short -s
+    py -m pytest selenium_tests.py::TestRegistration -v --tb=short -s
+    py -m pytest selenium_tests.py::TestProfileManagement -v --tb=short -s
+    py -m pytest selenium_tests.py::TestLibraryItems -v --tb=short -s
+
+
+TROUBLESHOOTING
+---------------
+- "Connection refused" on test start     → Website is not running. Do Step 1 first.
+- "ChromeDriver not found"               → Update Chrome to latest version.
+- TC-04-01 fails with "No items"         → conftest.py seed failed; check the website
+                                           is accessible and the DB was created.
+- Database errors on dotnet run          → Run: dotnet ef database update
+                                           (requires dotnet-ef tool installed)
